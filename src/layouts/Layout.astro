@@ -1,0 +1,720 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "IES Duques de Nájera",
+  description = "Instituto de Educación Secundaria Duques de Nájera – Logroño, La Rioja",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --primary: #2563eb;
+        --primary-light: #eff6ff;
+        --secondary: #0f172a;
+        --accent: #f59e0b;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --bg-main: #ffffff;
+        --bg-alt: #f8fafc;
+        --border: #e2e8f0;
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-full: 9999px;
+        --shadow-sm: 0 2px 4px rgb(15 23 42 / 0.04);
+        --shadow-md: 0 8px 16px rgb(15 23 42 / 0.06);
+        --shadow-lg: 0 20px 24px -4px rgb(15 23 42 / 0.08);
+        --shadow-hover: 0 25px 50px -12px rgb(15 23 42 / 0.15);
+        --trans: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --glass-bg: rgba(255, 255, 255, 0.75);
+        --glass-border: rgba(255, 255, 255, 0.4);
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family: "Outfit", "Inter", system-ui, sans-serif;
+        background: var(--bg-main);
+        color: var(--text-main);
+        line-height: 1.6;
+        min-height: 100dvh;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        transition: var(--trans);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--glass-border);
+        transition: all 0.4s ease;
+        box-shadow: var(--shadow-sm);
+      }
+      .navbar.scrolled {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 0.5rem 0;
+      }
+      .navbar-inner {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 80px;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .nav-logo {
+        width: 48px;
+        height: 48px;
+      }
+      .nav-title {
+        font-weight: 800;
+        font-size: 1.125rem;
+        color: var(--secondary);
+        letter-spacing: -0.01em;
+      }
+      .nav-title span {
+        color: var(--primary);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-top: -2px;
+      }
+
+      /* Desktop links */
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        list-style: none;
+      }
+      .nav-links > li {
+        position: relative;
+      }
+      .nav-links > li > a {
+        color: var(--text-main);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        padding: 0.6rem 1rem;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .nav-links > li > a:hover {
+        background: var(--bg-alt);
+        color: var(--primary);
+      }
+      .chevron {
+        font-size: 0.8rem;
+        opacity: 0.4;
+      }
+
+      /* Dropdown */
+      .dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(16px);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-lg);
+        min-width: 240px;
+        padding: 0.75rem;
+        z-index: 200;
+        border: 1px solid var(--glass-border);
+      }
+      .nav-links > li:hover .dropdown {
+        display: block;
+      }
+      .dropdown a {
+        display: block;
+        padding: 0.6rem 1rem;
+        color: var(--text-main);
+        font-size: 0.875rem;
+        font-weight: 500;
+        border-radius: var(--radius-sm);
+      }
+      .dropdown a:hover {
+        background: var(--bg-alt);
+        color: var(--primary);
+      }
+
+      /* Hamburger */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+      }
+      .hamburger span {
+        display: block;
+        width: 26px;
+        height: 2.5px;
+        background: var(--navy);
+        border-radius: 4px;
+        transition: var(--trans);
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+      }
+
+      /* Mobile nav overlay */
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        inset: 80px 0 0 0;
+        background: var(--white);
+        z-index: 999;
+        overflow-y: auto;
+        padding: 1.5rem 1.25rem 3rem;
+        border-top: 1px solid var(--border);
+      }
+      .navbar.scrolled + .mobile-nav {
+        inset: 70px 0 0 0;
+      }
+      .mobile-nav.open {
+        display: block;
+      }
+      .mob-section {
+        margin-bottom: 2rem;
+      }
+      .mob-section h3 {
+        color: var(--red);
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 0.75rem;
+        padding-left: 0.5rem;
+      }
+      .mob-section a {
+        display: block;
+        color: var(--navy);
+        padding: 0.8rem 0.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border);
+        transition: var(--trans);
+      }
+      .mob-section a:hover {
+        color: #fff;
+        padding-left: 0.75rem;
+      }
+
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      /* LAYOUT */
+      .page-body {
+        padding-top: 0;
+      }
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      .section {
+        padding: 6rem 1.25rem;
+        max-width: 1280px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      @media (max-width: 600px) {
+        .section {
+          padding: 2.5rem 1rem;
+        }
+      }
+
+      /* SECTION HEADINGS */
+      .section-label {
+        display: inline-block;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.35rem 1rem;
+        border-radius: 100px;
+        margin-bottom: 1.25rem;
+      }
+      .section-title {
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        font-weight: 800;
+        color: var(--secondary);
+        margin-bottom: 1.25rem;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .section-sub {
+        color: var(--text-muted);
+        font-size: 1.125rem;
+        margin-bottom: 4rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* CARD */
+      .card {
+        background: var(--bg-main);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: var(--trans);
+        text-align: left;
+        position: relative;
+      }
+      .card:hover {
+        box-shadow: var(--shadow-hover);
+        border-color: var(--primary);
+      }
+
+      /* BADGE */
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.65rem;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .badge-red {
+        background: var(--primary-light);
+        color: var(--primary);
+      }
+      .badge-blue {
+        background: #eff6ff;
+        color: #1e40af;
+      }
+      .badge-gold {
+        background: #fffbeb;
+        color: #92400e;
+      }
+      .badge-green {
+        background: #f0fdf4;
+        color: #166534;
+      }
+
+      /* PROSE */
+      .prose {
+        color: var(--text-muted);
+        font-size: 1.125rem;
+        line-height: 1.8;
+      }
+      .prose h2 {
+        color: var(--secondary);
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin: 3rem 0 1.25rem;
+        letter-spacing: -0.02em;
+      }
+      .prose h3 {
+        color: var(--secondary);
+        font-size: 1.375rem;
+        font-weight: 700;
+        margin: 2.5rem 0 1rem;
+      }
+      .prose p {
+        margin-bottom: 1.5rem;
+      }
+      .prose ul,
+      .prose ol {
+        margin-bottom: 1.5rem;
+        padding-left: 1.5rem;
+      }
+      .prose li {
+        margin-bottom: 0.5rem;
+      }
+
+      /* BUTTONS */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.875rem 1.75rem;
+        border-radius: var(--radius-full);
+        font-weight: 700;
+        font-size: 0.9375rem;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: var(--trans);
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: var(--shadow-sm);
+      }
+      .btn-primary:hover {
+        background: var(--secondary);
+        box-shadow: var(--shadow-md);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--secondary);
+        border-color: var(--secondary);
+      }
+      .btn-outline:hover {
+        background: var(--secondary);
+        color: #fff;
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(4px);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--secondary);
+        color: rgba(255, 255, 255, 0.6);
+        padding: 5rem 1.25rem 2rem;
+      }
+      .footer-grid {
+        max-width: 1280px;
+        margin: 0 auto 3rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 3rem;
+      }
+      .footer-col h4 {
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+      .footer-col a,
+      .footer-col p {
+        font-size: 0.9375rem;
+        line-height: 1.8;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+      .footer-col a:hover {
+        color: #fff;
+      }
+      .footer-bottom {
+        max-width: 1280px;
+        margin: 0 auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.875rem;
+      }
+      .social-row {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--trans);
+        color: #fff;
+      }
+      .social-icon:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a class="nav-brand" href="/">
+          <div class="nav-logo">
+            <img
+              src="/logo.svg"
+              alt="Logo IES Duques de Nájera"
+              width="54"
+              height="54"
+            />
+          </div>
+          <div class="nav-title">
+            IES Duques de Nájera<span>Logroño · La Rioja</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li>
+            <a href="#conocer">El Centro <span class="chevron">▾</span></a>
+            <div class="dropdown">
+              <a href="/centro/historia">Historia y misión</a>
+              <a href="/centro/equipo-directivo">Equipo directivo</a>
+              <a href="/centro/profesores">Claustro de profesores</a>
+              <a href="/centro/instalaciones">Instalaciones</a>
+              <a href="/centro/ampa">AMPA – Asociación de padres</a>
+              <a href="/centro/consejo-escolar">Consejo escolar</a>
+            </div>
+          </li>
+          <li>
+            <a href="#oferta">Estudios <span class="chevron">▾</span></a>
+            <div class="dropdown">
+              <a href="/estudios/eso">ESO</a>
+              <a href="/estudios/bachillerato">Bachillerato</a>
+              <a href="/estudios/fp-basica">FP Básica</a>
+              <a href="/estudios/ciclos-medios">Ciclos GM</a>
+              <a href="/estudios/ciclos-superiores">Ciclos GS</a>
+              <hr />
+              <a href="/estudios/libros">📚 Libros del año</a>
+              <a href="/estudios/orientacion">🧭 Orientación</a>
+            </div>
+          </li>
+          <li>
+            <a href="#innovacion">Innovación <span class="chevron">▾</span></a>
+            <div class="dropdown">
+              <a href="/innovacion/proyectos">Proyectos del centro</a>
+              <a href="/innovacion/robotica">Robótica</a>
+              <a href="/innovacion/erasmus">Erasmus+</a>
+              <a href="/biblioteca">📖 Biblioteca</a>
+              <a href="/profesores-externos">🌐 Páginas de profesores</a>
+            </div>
+          </li>
+          <li>
+            <a href="#tramites">Trámites <span class="chevron">▾</span></a>
+            <div class="dropdown">
+              <a href="/tramites/matricula">Matrícula y admisión</a>
+              <a href="/tramites/secretaria-virtual">Secretaría virtual</a>
+              <a href="/tramites/becas">Becas y ayudas</a>
+              <a href="/tramites/certificados">Solicitar certificados</a>
+              <a href="/tramites/reclamaciones">Reclamaciones</a>
+            </div>
+          </li>
+        </ul>
+
+        <button
+          class="hamburger"
+          id="ham-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-nav" id="mob-nav">
+      <div class="mob-section">
+        <h3>El Centro</h3>
+        <a href="/centro/historia">Historia y misión</a>
+        <a href="/centro/equipo-directivo">Equipo directivo</a>
+        <a href="/centro/profesores">Claustro de profesores</a>
+        <a href="/centro/instalaciones">Instalaciones</a>
+        <a href="/centro/ampa">AMPA – Asociación de padres</a>
+        <a href="/centro/consejo-escolar">Consejo escolar</a>
+      </div>
+      <div class="mob-section">
+        <h3>Estudios</h3>
+        <a href="/estudios/eso">ESO</a>
+        <a href="/estudios/bachillerato">Bachillerato</a>
+        <a href="/estudios/fp-basica">FP Básica</a>
+        <a href="/estudios/ciclos-medios">Ciclos Formativos GM</a>
+        <a href="/estudios/ciclos-superiores">Ciclos Formativos GS</a>
+        <a href="/estudios/libros">📚 Libros del año</a>
+        <a href="/estudios/orientacion">🧭 Orientación</a>
+      </div>
+      <div class="mob-section">
+        <h3>Innovación</h3>
+        <a href="/innovacion/proyectos">Proyectos</a>
+        <a href="/innovacion/robotica">Robótica</a>
+        <a href="/innovacion/erasmus">Erasmus+</a>
+        <a href="/biblioteca">📖 Biblioteca</a>
+        <a href="/profesores-externos">🌐 Páginas de profesores</a>
+      </div>
+      <div class="mob-section">
+        <h3>Trámites</h3>
+        <a href="/tramites/matricula">Matrícula y admisión</a>
+        <a href="/tramites/secretaria-virtual">Secretaría virtual</a>
+        <a href="/tramites/becas">Becas y ayudas</a>
+        <a href="/tramites/certificados">Solicitar certificados</a>
+        <a href="/tramites/reclamaciones">Reclamaciones</a>
+      </div>
+      <div class="mob-section">
+        <h3>Más</h3>
+        <a href="#noticias">Noticias</a>
+        <a href="#avisos">Avisos</a>
+      </div>
+    </div>
+
+    <div class="page-body"><slot /></div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>IES Duques de Nájera</h4>
+          <p>
+            Centro público de educación secundaria, bachillerato y formación
+            profesional en Logroño, La Rioja.
+          </p>
+          <div class="social-row">
+            <a
+              class="social-icon"
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener"
+              aria-label="Twitter/X">𝕏</a
+            >
+            <a
+              class="social-icon"
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook">f</a
+            >
+            <a
+              class="social-icon"
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram">📷</a
+            >
+            <a
+              class="social-icon"
+              href="https://youtube.com"
+              target="_blank"
+              rel="noopener"
+              aria-label="YouTube">▶</a
+            >
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <a href="tel:+34941234567">📞 941 234 567</a>
+          <a href="mailto:ies-duquesnajera@larioja.org"
+            >✉️ ies-duquesnajera@larioja.org</a
+          >
+          <a
+            href="https://maps.google.com/?q=IES+Duques+de+Najera+Logroño"
+            target="_blank"
+            rel="noopener">📍 Logroño, La Rioja</a
+          >
+        </div>
+        <div class="footer-col">
+          <h4>Accesos rápidos</h4>
+          <a href="/tramites/matricula">Matrícula</a>
+          <a href="/tramites/becas">Becas y ayudas</a>
+          <a href="/estudios/libros">Libros del año</a>
+          <a href="/biblioteca">Biblioteca</a>
+          <a href="/tramites/secretaria-virtual">Secretaría virtual</a>
+        </div>
+        <div class="footer-col">
+          <h4>Administración</h4>
+          <a href="https://www.larioja.org/edu" target="_blank" rel="noopener"
+            >Gobierno de La Rioja – Educación</a
+          >
+          <a href="https://www.educacion.gob.es" target="_blank" rel="noopener"
+            >Ministerio de Educación</a
+          >
+          <a href="https://www.sede.larioja.org" target="_blank" rel="noopener"
+            >Sede electrónica La Rioja</a
+          >
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 IES Duques de Nájera · Logroño, La Rioja</span>
+        <a href="/privacidad" style="color:rgba(255,255,255,.45)"
+          >Aviso legal y privacidad</a
+        >
+      </div>
+    </footer>
+
+    <script>
+      const ham = document.getElementById("ham-btn");
+      const mob = document.getElementById("mob-nav");
+      const nav = document.getElementById("navbar");
+      ham?.addEventListener("click", () => {
+        const open = ham.classList.toggle("open");
+        mob?.classList.toggle("open", open);
+        ham.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      });
+      mob?.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          ham?.classList.remove("open");
+          mob.classList.remove("open");
+          ham?.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        }),
+      );
+      window.addEventListener("scroll", () => {
+        nav?.classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

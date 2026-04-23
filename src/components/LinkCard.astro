@@ -1,0 +1,82 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  href: string;
+  desc: string;
+}
+
+const { icon, title, href, desc } = Astro.props;
+---
+
+<a href={href} class="link-card card">
+  <div class="link-icon">{icon}</div>
+  <div class="link-content">
+    <div class="link-title">{title}</div>
+    <p class="link-desc">{desc}</p>
+  </div>
+  <span class="link-arrow">→</span>
+</a>
+
+<style>
+  .link-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--bg-main);
+    text-decoration: none;
+    transition: var(--trans);
+  }
+
+  .link-card:hover {
+    border-color: rgba(37, 99, 235, 0.2);
+    box-shadow: var(--shadow-md);
+  }
+
+  .link-card:hover .link-arrow {
+    color: var(--primary);
+  }
+
+  .link-card:hover .link-icon {
+    background: var(--primary-light);
+  }
+
+  .link-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-alt);
+    border-radius: var(--radius-md);
+    transition: var(--trans);
+  }
+
+  .link-content {
+    flex: 1;
+  }
+
+  .link-title {
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .link-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .link-arrow {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    transition: var(--trans);
+    align-self: center;
+  }
+</style>

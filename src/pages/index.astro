@@ -1,0 +1,721 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { noticias, avisos } from "../data/noticias.js";
+import LinkCard from "../components/LinkCard.astro"; // cache buster
+
+const categoriaBadge: Record<string, string> = {
+  Matrícula: "badge-red",
+  Eventos: "badge-blue",
+  Académico: "badge-gold",
+  Logros: "badge-green",
+};
+
+const seccionesCentro = [
+  {
+    icon: "🏛️",
+    title: "Historia y misión",
+    href: "/centro/historia",
+    desc: "Nuestra trayectoria y valores",
+  },
+  {
+    icon: "👤",
+    title: "Equipo directivo",
+    href: "/centro/equipo-directivo",
+    desc: "Dirección y jefes de estudio",
+  },
+  {
+    icon: "👩‍🏫",
+    title: "Claustro de profesores",
+    href: "/centro/profesores",
+    desc: "Departamentos y docentes",
+  },
+  {
+    icon: "🏗️",
+    title: "Instalaciones",
+    href: "/centro/instalaciones",
+    desc: "Aulas, labs, polideportivo",
+  },
+  {
+    icon: "👨‍👩‍👧",
+    title: "AMPA",
+    href: "/centro/ampa",
+    desc: "Asociación de madres y padres",
+  },
+  {
+    icon: "🗳️",
+    title: "Consejo escolar",
+    href: "/centro/consejo-escolar",
+    desc: "Órgano de participación",
+  },
+];
+
+const seccionesInnovacion = [
+  {
+    icon: "🤖",
+    title: "Robótica y tecnología",
+    href: "/innovacion/robotica",
+    desc: "Equipo premiado regionalmente",
+  },
+  {
+    icon: "🌍",
+    title: "Erasmus+",
+    href: "/innovacion/erasmus",
+    desc: "Intercambios europeos",
+  },
+  {
+    icon: "🌿",
+    title: "Medio ambiente",
+    href: "/innovacion/medioambiente",
+    desc: "Centro ecoresponsable",
+  },
+  {
+    icon: "💡",
+    title: "Proyectos del centro",
+    href: "/innovacion/proyectos",
+    desc: "Todos nuestros proyectos",
+  },
+  {
+    icon: "📖",
+    title: "Biblioteca",
+    href: "/biblioteca",
+    desc: "Fondo bibliográfico y préstamos",
+  },
+  {
+    icon: "🌐",
+    title: "Páginas de profesores",
+    href: "/profesores-externos",
+    desc: "Recursos docentes externos",
+  },
+];
+---
+
+<Layout title="IES Duques de Nájera – Logroño, La Rioja">
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero" aria-label="Cabecera del instituto">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Centro Educativo Público · La Rioja</div>
+      <h1 class="hero-title">IES Duques de<br /><span>Nájera</span></h1>
+      <p class="hero-sub">Formando el talento de La Rioja desde 1973</p>
+      <div class="hero-contact">
+        <a href="tel:+34941209722" aria-label="Llamar al centro">
+          <span>📞</span> 941 20 97 22
+        </a>
+        <a
+          href="mailto:ies-duquesnajera@larioja.org"
+          aria-label="Enviar correo electrónico">
+          <span>✉️</span> ies-duquesnajera@larioja.org
+        </a>
+        <a
+          href="https://maps.google.com/?q=IES+Duques+de+Najera+Logroño+La+Rioja"
+          target="_blank"
+          rel="noopener"
+          aria-label="Ver ubicación en Google Maps">
+          <span>📍</span> Logroño, La Rioja
+        </a>
+      </div>
+      <div class="hero-btns">
+        <a href="#noticias" class="btn btn-primary">Últimas noticias</a>
+        <a href="#oferta" class="btn btn-ghost">Oferta educativa</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">▼</div>
+  </section>
+
+  <!-- ═══════════════ AVISOS ═══════════════ -->
+  <div class="avisos-bar" id="avisos" aria-label="Avisos importantes">
+    <div class="avisos-inner">
+      <span class="avisos-label">⚡ Avisos</span>
+      <div class="avisos-track">
+        {
+          avisos.map((a) => (
+            <a
+              href={a.href}
+              class={`aviso-chip ${a.tipo === "urgente" ? "aviso-urgente" : "aviso-info"}`}>
+              <strong>{a.titulo}</strong>
+              <span>{a.texto}</span>
+              <span class="aviso-arrow">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ NOTICIAS ═══════════════ -->
+  <section class="section" id="noticias" aria-label="Últimas noticias">
+    <div class="section-label">Noticias</div>
+    <h2 class="section-title">Últimas noticias</h2>
+    <p class="section-sub">
+      Mantente informado de todo lo que ocurre en el IES Duques de Nájera
+    </p>
+    <div class="noticias-grid">
+      {
+        noticias.map((n) => (
+          <article class="card noticia-card">
+            {n.imagen && (
+              <div
+                class="noticia-img"
+                style={`background-image:url('${n.imagen}')`}
+              />
+            )}
+            <div class="noticia-body">
+              <div class="noticia-meta">
+                <span
+                  class={`badge ${categoriaBadge[n.categoria] || "badge-blue"}`}>
+                  {n.categoria}
+                </span>
+                {n.urgente && <span class="urgente-tag">🔴 Urgente</span>}
+                <time class="noticia-fecha" datetime={n.fecha}>
+                  {new Date(n.fecha).toLocaleDateString("es-ES", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </time>
+              </div>
+              <h3 class="noticia-titulo">
+                <a href={`/noticias/${n.slug}`} class="stretched-link">
+                  {n.titulo}
+                </a>
+              </h3>
+              <p class="noticia-resumen">{n.resumen}</p>
+              <div class="noticia-footer">
+                <span class="noticia-link">Leer noticia completo →</span>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONOCER EL CENTRO ═══════════════ -->
+  <section
+    class="section section-alt"
+    id="conocer"
+    aria-label="Conocer el centro">
+    <div class="section-label">El Centro</div>
+    <h2 class="section-title">Conoce nuestro instituto</h2>
+    <p class="section-sub">
+      Todo lo que necesitas saber sobre el IES Duques de Nájera
+    </p>
+    <div class="links-grid">
+      {seccionesCentro.map((item) => <LinkCard {...item} />)}
+    </div>
+  </section>
+
+  <!-- ═══════════════ OFERTA EDUCATIVA ═══════════════ -->
+  <section class="section" id="oferta" aria-label="Oferta educativa">
+    <div class="section-label">Estudios</div>
+    <h2 class="section-title">Oferta educativa</h2>
+    <p class="section-sub">Enseñanzas que impartimos en el centro</p>
+    <div class="oferta-grid">
+      {
+        [
+          {
+            icon: "📘",
+            color: "#3b82f6",
+            title: "ESO",
+            sub: "1.º a 4.º de ESO",
+            href: "/estudios/eso",
+            desc: "Educación Secundaria Obligatoria, etapa básica del sistema educativo.",
+          },
+          {
+            icon: "🎓",
+            color: "#8b5cf6",
+            title: "Bachillerato",
+            sub: "Humanidades · Ciencias · Artes",
+            href: "/estudios/bachillerato",
+            desc: "Preparación para la universidad con tres modalidades disponibles.",
+          },
+          {
+            icon: "🔧",
+            color: "#f59e0b",
+            title: "FP Básica",
+            sub: "Ciclos de 2 años",
+            href: "/estudios/fp-basica",
+            desc: "Formación Profesional Básica para mayores de 15 años.",
+          },
+          {
+            icon: "⚙️",
+            color: "#10b981",
+            title: "Ciclos GM",
+            sub: "Grado Medio",
+            href: "/estudios/ciclos-medios",
+            desc: "Formación profesional de grado medio en diversas familias.",
+          },
+          {
+            icon: "💻",
+            color: "#ef4444",
+            title: "Ciclos GS",
+            sub: "Grado Superior",
+            href: "/estudios/ciclos-superiores",
+            desc: "Formación profesional de grado superior con acceso a universidad.",
+          },
+        ].map((o) => (
+          <a href={o.href} class="oferta-card card">
+            <div
+              class="oferta-icon"
+              style={`background:${o.color}18;color:${o.color}`}>
+              {o.icon}
+            </div>
+            <div class="oferta-title">{o.title}</div>
+            <div class="oferta-sub">{o.sub}</div>
+            <p class="oferta-desc">{o.desc}</p>
+            <span class="oferta-link">Ver estudios →</span>
+          </a>
+        ))
+      }
+      <a href="/estudios/libros" class="oferta-card card oferta-small">
+        <div class="oferta-icon" style="background:#fef3c718;color:#d97706">
+          📚
+        </div>
+        <div class="oferta-title">Libros del año</div>
+        <div class="oferta-sub">Material escolar</div>
+        <span class="oferta-link">Consultar →</span>
+      </a>
+      <a href="/estudios/orientacion" class="oferta-card card oferta-small">
+        <div class="oferta-icon" style="background:#ede9fe18;color:#7c3aed">
+          🧭
+        </div>
+        <div class="oferta-title">Orientación</div>
+        <div class="oferta-sub">Asesoramiento educativo</div>
+        <span class="oferta-link">Consultar →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════ INNOVACIÓN ═══════════════ -->
+  <section
+    class="section section-alt"
+    id="innovacion"
+    aria-label="Innovación y proyectos">
+    <div class="section-label">Innovación</div>
+    <h2 class="section-title">Proyectos e innovación</h2>
+    <p class="section-sub">
+      El IES Duques de Nájera apuesta por la educación del futuro
+    </p>
+    <div class="links-grid">
+      {seccionesInnovacion.map((item) => <LinkCard {...item} />)}
+    </div>
+  </section>
+
+  <!-- ═══════════════ TRÁMITES ═══════════════ -->
+  <section class="section" id="tramites" aria-label="Trámites administrativos">
+    <div class="section-label">Trámites</div>
+    <h2 class="section-title">Trámites administrativos</h2>
+    <p class="section-sub">Gestiones y procedimientos del centro</p>
+    <div class="tramites-grid">
+      {
+        [
+          {
+            icon: "📝",
+            title: "Matrícula y admisión",
+            href: "/tramites/matricula",
+            color: "var(--red)",
+          },
+          {
+            icon: "💻",
+            title: "Secretaría virtual",
+            href: "/tramites/secretaria-virtual",
+            color: "#3b82f6",
+          },
+          {
+            icon: "💰",
+            title: "Becas y ayudas",
+            href: "/tramites/becas",
+            color: "#10b981",
+          },
+          {
+            icon: "📄",
+            title: "Certificados",
+            href: "/tramites/certificados",
+            color: "#8b5cf6",
+          },
+          {
+            icon: "📋",
+            title: "Reclamaciones",
+            href: "/tramites/reclamaciones",
+            color: "#f59e0b",
+          },
+          {
+            icon: "🔒",
+            title: "Protección de datos",
+            href: "/privacidad",
+            color: "#6b7a8d",
+          },
+        ].map((t) => (
+          <a href={t.href} class="tramite-card card">
+            <div class="tramite-icon" style={`color:${t.color}`}>
+              {t.icon}
+            </div>
+            <div class="tramite-title">{t.title}</div>
+            <span class="tramite-arrow">→</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 60vh;
+    min-height: 500px;
+    background: url("/DUQUES-DE-NAJERA-Exterior-1024x576.webp") center/cover
+      no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 2rem;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 23, 42, 0.7),
+      rgba(15, 23, 42, 0.4)
+    );
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    animation: fadeInUp 1s ease-out;
+  }
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .hero-title {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.04em;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .hero-title span {
+    color: var(--primary);
+    position: relative;
+  }
+  .hero-sub {
+    font-size: clamp(1.125rem, 3vw, 1.375rem);
+    font-weight: 400;
+    opacity: 0.9;
+    margin-bottom: 3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-contact {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-contact a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    transition: var(--trans);
+    padding: 0.6rem 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hero-contact a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+  }
+  .hero-contact span {
+    font-size: 1.2rem;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-scroll-hint {
+    display: none;
+  }
+
+  /* ── AVISOS BAR ── */
+  .avisos-bar {
+    background: var(--bg-main);
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+  .avisos-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2rem;
+    flex-wrap: nowrap;
+  }
+  .avisos-label {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.35rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .avisos-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .aviso-chip {
+    background: var(--bg-alt);
+    color: var(--text-main);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    white-space: nowrap;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: var(--trans);
+  }
+  .aviso-chip:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+  }
+  .aviso-urgente strong {
+    color: var(--primary);
+  }
+
+  /* ── SECTION ALT ── */
+  .section-alt {
+    background: var(--bg-alt);
+    border-radius: 0;
+    box-shadow: 0 0 0 100vmax var(--bg-alt);
+    clip-path: inset(0 -100vmax);
+  }
+
+  /* ── NOTICIAS ── */
+  .noticias-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    justify-content: center;
+  }
+  .noticia-card {
+    flex: 1 1 340px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    position: relative;
+    background: var(--bg-main);
+  }
+  .noticia-img {
+    height: 240px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .noticia-card:hover .noticia-img {
+    opacity: 0.9;
+  }
+  .noticia-body {
+    padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .noticia-meta {
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .noticia-fecha {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .noticia-titulo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    color: var(--secondary);
+  }
+  .stretched-link::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+  }
+  .noticia-resumen {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .noticia-footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .noticia-link {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ── LINKS GRID ── */
+  .links-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+  .links-grid > :global(*) {
+    flex: 1 1 280px;
+    max-width: 380px;
+  }
+
+  /* ── OFERTA EDUCATIVA ── */
+  .oferta-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+  }
+  .oferta-card {
+    flex: 1 1 300px;
+    max-width: 400px;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    transition: var(--trans);
+  }
+  .oferta-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--trans);
+  }
+  .oferta-card:hover .oferta-icon {
+    background: var(--primary-light);
+  }
+  .oferta-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
+  }
+  .oferta-desc {
+    font-size: 0.9375rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+  .oferta-link {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.875rem;
+  }
+
+  /* ── TRÁMITES ── */
+  .tramites-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    justify-content: center;
+  }
+  .tramite-card {
+    flex: 1 1 220px;
+    max-width: 280px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-main);
+    border-radius: var(--radius-md);
+    transition: var(--trans);
+  }
+  .tramite-card:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+  }
+  .tramite-card:hover .tramite-arrow {
+    color: var(--primary);
+  }
+  .tramite-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+  .tramite-title {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--navy);
+    flex: 1;
+  }
+  .tramite-arrow {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+</style>
